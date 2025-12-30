@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Search</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Same Person Face Search</h1>
+          <p class="sub">ArcFace + RetinaFace (cosine similarity)</p>
+        </div>
+      </header>
+
+      <div id="loading" class="loading" aria-hidden="true">
+        <div class="loadingCard" role="status" aria-live="polite">
+          <div class="scan">
+            <div class="scanLine"></div>
+          </div>
+          <div class="spinner"></div>
+          <div class="loadingText">Searching…</div>
+        </div>
+      </div>
+
+      <main class="main">
+        <section class="panel">
+          <h2>Query image</h2>
+
+          <form id="searchForm" class="form">
+            <label class="file">
+              <input id="fileInput" type="file" accept="image/jpeg,image/png" />
+              <span class="fileBtn">Choose image</span>
+              <span id="fileName" class="fileName">No file selected</span>
+            </label>
+
+            <div class="camera">
+              <div class="cameraRow">
+                <button id="startCameraBtn" type="button" class="btn btnSecondary">
+                  Open camera
+                </button>
+                <button id="captureBtn" type="button" class="btn" disabled>
+                  Click picture
+                </button>
+                <button id="stopCameraBtn" type="button" class="btn btnSecondary" disabled>
+                  Stop
+                </button>
+              </div>
+              <div class="cameraPreview">
+                <video id="video" class="video" playsinline></video>
+                <canvas id="canvas" class="canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="searchBtn" type="submit" class="btn" disabled>Search</button>
+              <button id="clearBtn" type="button" class="btn btnSecondary" disabled>Clear</button>
+            </div>
+          </form>
+
+          <div id="status" class="status" aria-live="polite"></div>
+
+          <div class="previewWrap">
+            <div class="previewLabel">Preview</div>
+            <img id="preview" class="preview" alt="Query preview" />
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="resultsHeader">
+            <h2>Matches</h2>
+            <div class="resultsActions">
+              <div id="meta" class="meta"></div>
+              <button id="downloadBtn" type="button" class="btn" disabled>
+                Download all
+              </button>
+            </div>
+          </div>
+          <div id="results" class="grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
